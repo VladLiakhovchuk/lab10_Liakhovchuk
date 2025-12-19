@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Лабораторна 10</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #2c3e50; }
+        .student-info { 
+            font-style: italic; 
+            color: #e74c3c; /* Червоний колір для курсиву */
+            font-size: 1.2em;
+            margin-bottom: 30px;
+        }
+        h2 { 
+            margin-top: 40px; 
+            border-bottom: 2px solid #34495e; 
+            display: inline-block;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            table-layout: fixed; /* Всі стовпці рівні */
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 10px;
+            text-align: left;
+            word-wrap: break-word;
+        }
+        th {
+            background-color: #ecf0f1;
+            font-weight: bold; /* Жирне креслення заголовків */
+            border-bottom: 2px solid #7f8c8d;
+        }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <h1>Система управління СТО "Ford Workshop"</h1>
+
+    <div class="student-info">
+        Виконав: Ляховчук Владислав, Група ІПЗ-22008б (Варіант 5)
+    </div>
+
+    <h2>Таблиця: Клієнти</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Компанія</th>
+                <th>Рахунок</th>
+                <th>Телефон</th>
+                <th>Контактна особа</th>
+                <th>Адреса</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for client in clients %}
+            <tr>
+                <td>{{ client.company_name }}</td>
+                <td>{{ client.account_number }}</td>
+                <td>{{ client.phone }}</td>
+                <td>{{ client.contact_person }}</td>
+                <td>{{ client.address }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Таблиця: Автомобілі</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Модель</th>
+                <th>Вартість</th>
+                <th>Власник (Клієнт)</th> </tr>
+        </thead>
+        <tbody>
+            {% for car in cars %}
+            <tr>
+                <td>{{ car.model }}</td>
+                <td>{{ car.price }}</td>
+                <td>{{ car.client.company_name }}</td> 
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>Таблиця: Ремонти</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Автомобіль</th> <th>Тип ремонту</th>
+                <th>Ціна/год</th>
+                <th>Знижка</th>
+                <th>Години</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for repair in repairs %}
+            <tr>
+                <td>{{ repair.start_date }}</td>
+                <td>{{ repair.car }}</td> 
+                <td>{{ repair.get_repair_type_display }}</td>
+                <td>{{ repair.hourly_rate }}</td>
+                <td>{{ repair.discount }}%</td>
+                <td>{{ repair.hours_needed }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
